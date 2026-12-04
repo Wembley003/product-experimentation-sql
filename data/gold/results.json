@@ -1,0 +1,60 @@
+{
+  "dataset": "Cookie Cats (Tactile Entertainment)",
+  "n_users": 90189,
+  "metrics_by_variant": [
+    {
+      "variant": "CONTROL",
+      "users": 44700,
+      "conversions": 8502,
+      "conversion_rate": 0.190201,
+      "guardrail_retention_1_rate": 0.448188,
+      "mean_gamerounds": 52.46
+    },
+    {
+      "variant": "TREATMENT",
+      "users": 45489,
+      "conversions": 8279,
+      "conversion_rate": 0.182,
+      "guardrail_retention_1_rate": 0.442283,
+      "mean_gamerounds": 51.3
+    }
+  ],
+  "SRM": {
+    "chi2_statistic": 6.9024,
+    "p_value": 0.0086,
+    "srm_detected_invalid_test": true
+  },
+  "Z_Test_retention_7": {
+    "control_rate": 0.1902,
+    "treatment_rate": 0.182,
+    "absolute_lift": -0.0082,
+    "z_statistic": -3.1644,
+    "p_value": 0.001554,
+    "ci_95_low": -0.0133,
+    "ci_95_high": -0.0031,
+    "statistically_significant": true,
+    "practically_significant": false,
+    "recommendation": "HOLD_OR_ITERATE"
+  },
+  "Guardrail_retention_1": {
+    "control_rate": 0.4482,
+    "treatment_rate": 0.4423,
+    "absolute_lift": -0.0059,
+    "z_statistic": -1.7841,
+    "p_value": 0.07441,
+    "ci_95_low": -0.0124,
+    "ci_95_high": 0.0006,
+    "statistically_significant": false,
+    "practically_significant": false,
+    "recommendation": "HOLD_OR_ITERATE"
+  },
+  "CUPED": {
+    "applicable": false,
+    "reason": "No pre-experiment covariate in the dataset; sum_gamerounds is measured after assignment, so adjusting for it would absorb part of the treatment effect."
+  },
+  "decision": "HOLD_DO_NOT_SHIP",
+  "decision_reasons": [
+    "SRM flagged (chi2=6.9024, p=0.0086): split 49.57/50.43, investigate before trusting the lift.",
+    "Primary lift is -0.82 pp (p=0.001554): moving the gate HURTS 7-day retention."
+  ]
+}
